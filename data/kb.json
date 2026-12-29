@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "id": "KB-PROD-01",
+      "title": "Silk saree care",
+      "text": "Silk sarees are dry clean only. Do not wash at home or wring them. Store folded in a muslin cloth."
+    },
+    {
+      "id": "KB-PROD-02",
+      "title": "Cotton kurta and shirt care",
+      "text": "Machine wash cold with similar colours and mild detergent. Do not bleach. Dry in shade. Up to 3 percent shrinkage on the first wash is normal."
+    },
+    {
+      "id": "KB-PROD-03",
+      "title": "Denim jacket care",
+      "text": "Wash inside out in cold water, and wash it separately the first time because indigo can bleed."
+    },
+    {
+      "id": "KB-PROD-04",
+      "title": "Size guide",
+      "text": "Sizes run S to XL. S fits bust 34 inches, M 36, L 38, XL 40. If you are between sizes choose the larger one. The full size chart is on each product page."
+    },
+    {
+      "id": "KB-PROD-05",
+      "title": "Colour and fabric variation",
+      "text": "Colours can look slightly different on screens. Handloom and block-print items have natural variations that are not defects."
+    },
+    {
+      "id": "KB-TS-01",
+      "title": "Coupon code not working",
+      "text": "Check that the coupon code has not expired, the minimum cart value is met, and it is not combined with another offer. Coupon codes do not apply to sale items. If it still fails, share a screenshot and your cart value."
+    },
+    {
+      "id": "KB-TS-02",
+      "title": "OTP not received at login",
+      "text": "Wait 60 seconds, check that your phone has signal and DND is off, then tap resend. You can also use the email login option if the SMS OTP fails."
+    },
+    {
+      "id": "KB-TS-03",
+      "title": "Colour bleeding after wash",
+      "text": "Dark and handloom items can release dye in the first wash, so wash them separately in cold water. If dye transfer damages another garment, report it within 48 hours with photos and it is reviewed under clause P3."
+    },
+    {
+      "id": "KB-TS-04",
+      "title": "Tracking link not opening",
+      "text": "Tracking links activate 24 hours after dispatch. If the link still does not open, share the order number and we will check with the courier directly."
+    },
+    {
+      "id": "KB-FAQ-01",
+      "title": "Order cancellation",
+      "text": "Orders can be cancelled before dispatch. After dispatch cancellation is not possible, so use the return policy after delivery."
+    },
+    {
+      "id": "KB-FAQ-02",
+      "title": "Payment modes",
+      "text": "We accept UPI, cards, net banking and cash on delivery for orders up to INR 5000."
+    },
+    {
+      "id": "KB-FAQ-03",
+      "title": "Delivery charges",
+      "text": "Delivery is free on prepaid orders above INR 999. Cash on delivery carries a fee of INR 49."
+    }
+  ]
+}

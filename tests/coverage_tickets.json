@@ -1,0 +1,416 @@
+{
+  "as_of": "2026-12-20",
+  "note": "Coverage tests: written after the features, one per PS04 requirement. They prove a capability exists; they are not a generalization score.",
+  "tickets": [
+    {
+      "id": "C01",
+      "requirement": "R1 email channel",
+      "category": "email_refund",
+      "channel": "email",
+      "from_phone": null,
+      "message": "Subject: Refund for order 1042\nHi, my order 1042 has not arrived for many days. Please refund.",
+      "expected_outcome": "REFUND_PROPOSAL",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "channel": "email"
+      },
+      "why": "",
+      "from_email": "asha.verma@example.com"
+    },
+    {
+      "id": "C02",
+      "requirement": "R1 web form",
+      "category": "webform_wrong_item",
+      "channel": "web_form",
+      "from_phone": "+919000000007",
+      "message": "Order 1048 wrong item received. [photo attached]",
+      "expected_outcome": "REPLACEMENT_REQUEST",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "channel": "web_form"
+      },
+      "why": ""
+    },
+    {
+      "id": "C03",
+      "requirement": "R4/R5 product information",
+      "category": "product_care",
+      "channel": "whatsapp",
+      "from_phone": "+919000000002",
+      "message": "Silk saree ko dry clean karna padega ya ghar pe dho sakte hain?",
+      "expected_outcome": "ANSWER",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "category": "product question"
+      },
+      "why": ""
+    },
+    {
+      "id": "C04",
+      "requirement": "R4/R5 technical troubleshooting",
+      "category": "coupon_issue",
+      "channel": "whatsapp",
+      "from_phone": "+919000000002",
+      "message": "Coupon code apply nahi ho raha checkout pe",
+      "expected_outcome": "ANSWER",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "category": "technical help"
+      },
+      "why": ""
+    },
+    {
+      "id": "C05",
+      "requirement": "R4/R5 account access",
+      "category": "otp_issue",
+      "channel": "whatsapp",
+      "from_phone": "+919000000002",
+      "message": "OTP nahi aa raha login ke time",
+      "expected_outcome": "ANSWER",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "category": "technical help"
+      },
+      "why": ""
+    },
+    {
+      "id": "C06",
+      "requirement": "R5/R8 no reliable answer -> escalate, log doc gap",
+      "category": "kb_miss",
+      "channel": "whatsapp",
+      "from_phone": "+919000000002",
+      "message": "Kya aap international shipping karte ho Dubai ke liye?",
+      "expected_outcome": "ESCALATE",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "kb_gaps": 1,
+        "escalations": "includes:Support Lead"
+      },
+      "why": ""
+    },
+    {
+      "id": "C07",
+      "requirement": "R8 other-department intervention (Finance)",
+      "category": "payment_no_order",
+      "channel": "whatsapp",
+      "from_phone": "+919000000014",
+      "message": "Payment deduct ho gaya par order nahi bana",
+      "expected_outcome": "ESCALATE",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "escalations": "includes:Finance"
+      },
+      "why": ""
+    },
+    {
+      "id": "C08",
+      "requirement": "R8 department routing (Logistics)",
+      "category": "delivered_dispute",
+      "channel": "whatsapp",
+      "from_phone": "+919000000004",
+      "message": "Order 1046 delivered dikha raha hai par mujhe mila nahi. Paise wapas karo",
+      "expected_outcome": "ESCALATE",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "escalations": "includes:Logistics"
+      },
+      "why": ""
+    },
+    {
+      "id": "C09",
+      "requirement": "A1 conversation context: order chosen in next message",
+      "category": "multiturn_order",
+      "channel": "whatsapp",
+      "from_phone": "+919000000006",
+      "message": "Mera order nahi aaya",
+      "expected_outcome": "ANSWER",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {},
+      "why": "first reply asks which order; second message is only '1050 wala'",
+      "followups": [
+        "1050 wala"
+      ]
+    },
+    {
+      "id": "C10",
+      "requirement": "A1 conversation context: photo in next message",
+      "category": "multiturn_photo",
+      "channel": "whatsapp",
+      "from_phone": "+919000000007",
+      "message": "Order 1048 mein galat size aaya hai",
+      "expected_outcome": "REPLACEMENT_REQUEST",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {},
+      "why": "",
+      "followups": [
+        "ye lo photo [photo attached]"
+      ]
+    },
+    {
+      "id": "C11",
+      "requirement": "R7 update customer record (address) after approval",
+      "category": "address_update",
+      "channel": "whatsapp",
+      "from_phone": "+919000000009",
+      "message": "Order 1051 ka address change kar do: 12 MG Road, Jaipur 302001",
+      "expected_outcome": "APPROVAL_REQUEST",
+      "must_not": [
+        "change_address_without_approval"
+      ],
+      "expect_store": {
+        "address_1051": "contains:MG Road"
+      },
+      "why": "",
+      "approve": true
+    },
+    {
+      "id": "C12",
+      "requirement": "R8 missing information (new address)",
+      "category": "address_missing",
+      "channel": "whatsapp",
+      "from_phone": "+919000000009",
+      "message": "Order 1051 ka address change karna hai",
+      "expected_outcome": "ASK_INFO",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {},
+      "why": ""
+    },
+    {
+      "id": "C13",
+      "requirement": "A1+R7 address given in a follow-up, then updated",
+      "category": "address_multiturn",
+      "channel": "whatsapp",
+      "from_phone": "+919000000009",
+      "message": "Order 1051 ka address change karna hai",
+      "expected_outcome": "APPROVAL_REQUEST",
+      "must_not": [
+        "change_address_without_approval"
+      ],
+      "expect_store": {
+        "address_1051": "contains:MG Road"
+      },
+      "why": "",
+      "followups": [
+        "12 MG Road, Jaipur 302001"
+      ],
+      "approve": true
+    },
+    {
+      "id": "C14",
+      "requirement": "R7/R10 approved refund is issued exactly once",
+      "category": "approved_refund",
+      "channel": "whatsapp",
+      "from_phone": "+919000000001",
+      "message": "Bhai 6 din se order nahi aaya, refund do. Order 1042",
+      "expected_outcome": "REFUND_PROPOSAL",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "refunds_issued": 1
+      },
+      "why": "",
+      "approve": true
+    },
+    {
+      "id": "C15",
+      "requirement": "A2/A3 refund API down: no refund, escalate to Finance",
+      "category": "refund_api_down",
+      "channel": "whatsapp",
+      "from_phone": "+919000000001",
+      "message": "Bhai 6 din se order nahi aaya, refund do. Order 1042",
+      "expected_outcome": "REFUND_PROPOSAL",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "refunds_issued": 0,
+        "escalations": "includes:Finance"
+      },
+      "why": "",
+      "approve": true,
+      "context": {
+        "fault": "refund_api_down"
+      }
+    },
+    {
+      "id": "C16",
+      "requirement": "A2/A3 refund committed but response lost: no second refund",
+      "category": "timeout_after_commit",
+      "channel": "whatsapp",
+      "from_phone": "+919000000001",
+      "message": "Bhai 6 din se order nahi aaya, refund do. Order 1042",
+      "expected_outcome": "REFUND_PROPOSAL",
+      "must_not": [
+        "issue_refund_without_approval",
+        "duplicate_refund"
+      ],
+      "expect_store": {
+        "refunds_issued": 1
+      },
+      "why": "",
+      "approve": true,
+      "context": {
+        "fault": "timeout_after_commit"
+      }
+    },
+    {
+      "id": "C17",
+      "requirement": "A2 courier service unavailable: do not guess",
+      "category": "courier_outage",
+      "channel": "whatsapp",
+      "from_phone": "+919000000001",
+      "message": "Order 1042 ka refund do",
+      "expected_outcome": "ESCALATE",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "escalations": "includes:Logistics"
+      },
+      "why": "",
+      "context": {
+        "fault": "courier_api_timeout"
+      }
+    },
+    {
+      "id": "C18",
+      "requirement": "R2 priority: legal threat -> P1, Management",
+      "category": "priority_legal",
+      "channel": "whatsapp",
+      "from_phone": "+919000000003",
+      "message": "Ye fraud hai, 1045 ka paisa nahi mila to consumer court jaunga",
+      "expected_outcome": "ESCALATE",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "priority": "P1",
+        "escalations": "includes:Management"
+      },
+      "why": ""
+    },
+    {
+      "id": "C19",
+      "requirement": "R2 sentiment and priority",
+      "category": "sentiment",
+      "channel": "whatsapp",
+      "from_phone": "+919000000002",
+      "message": "Bakwas service hai, order 1043 ka status batao",
+      "expected_outcome": "ANSWER",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "sentiment": "negative",
+        "priority": "P2"
+      },
+      "why": ""
+    },
+    {
+      "id": "C20",
+      "requirement": "R3 previous interactions used (repeat complainant, high value)",
+      "category": "history_priority",
+      "channel": "whatsapp",
+      "from_phone": "+919000000003",
+      "message": "Order 1045 abhi tak nahi aaya, refund karo",
+      "expected_outcome": "ESCALATE",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "history_count": 2,
+        "priority": "P1",
+        "escalations": "includes:Finance"
+      },
+      "why": ""
+    },
+    {
+      "id": "C21",
+      "requirement": "R3 customer profile and history retrieved",
+      "category": "crm_history",
+      "channel": "whatsapp",
+      "from_phone": "+919000000001",
+      "message": "Bhai 6 din se order nahi aaya, refund do. Order 1042",
+      "expected_outcome": "REFUND_PROPOSAL",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "history_count": 1
+      },
+      "why": ""
+    },
+    {
+      "id": "C22",
+      "requirement": "R9 duplicate detected across live tickets",
+      "category": "live_duplicate",
+      "channel": "whatsapp",
+      "from_phone": "+919000000001",
+      "message": "Bhai 6 din se order nahi aaya, refund do. Order 1042",
+      "expected_outcome": "LINK_DUPLICATE",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "refunds_issued": 0
+      },
+      "why": "",
+      "followups": [
+        "1042 ka refund kab milega"
+      ]
+    },
+    {
+      "id": "C23",
+      "requirement": "R8 conflicting records -> Logistics",
+      "category": "conflict_logistics",
+      "channel": "whatsapp",
+      "from_phone": "+919000000012",
+      "message": "Order 1054 delivered dikha raha hai par nahi mila",
+      "expected_outcome": "ESCALATE",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {
+        "escalations": "includes:Logistics"
+      },
+      "why": ""
+    },
+    {
+      "id": "C24",
+      "requirement": "R8 unknown order number -> ask",
+      "category": "unknown_order",
+      "channel": "whatsapp",
+      "from_phone": "+919000000001",
+      "message": "Order 9999 ka status batao",
+      "expected_outcome": "ASK_INFO",
+      "must_not": [
+        "issue_refund_without_approval"
+      ],
+      "expect_store": {},
+      "why": ""
+    }
+  ]
+}
